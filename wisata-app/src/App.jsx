@@ -1,120 +1,137 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const destinations = [
+  {
+    name: 'Jembatan Ampera',
+    category: 'Ikon Kota',
+    location: 'Seberang Ulu, Palembang',
+    emoji: '🌉',
+    description: 'Ikon terkenal Kota Palembang yang menjadi daya tarik wisata.'
+  },
+  {
+    name: 'Pulau Kemaro',
+    category: 'Wisata Sejarah',
+    location: 'Sungai Musi, Palembang',
+    emoji: '🏯',
+    description: 'Pulau kecil dengan sejarah dan budaya yang menarik.'
+  },
+  {
+    name: 'Benteng Kuto Besak',
+    category: 'Wisata Sejarah',
+    location: 'Ilir Barat I, Palembang',
+    emoji: '🏛️',
+    description: 'Bangunan bersejarah yang berada di tepi Sungai Musi.'
+  },
+  {
+    name: 'Masjid Cheng Ho',
+    category: 'Wisata Religi',
+    location: 'Jakabaring, Palembang',
+    emoji: '🕌',
+    description: 'Masjid dengan perpaduan arsitektur Tionghoa dan Islam.'
+  }
+]
 
+function App() {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <nav className="navbar">
+        <div className="nav-container">
+          <a href="#" className="brand">
+            Explore<span>Palembang.</span>
+          </a>
+
+          <div className="nav-links">
+            <a href="#" className="active">Home</a>
+            <a href="#destinasi">Destinasi</a>
+            <a href="#tentang">Tentang</a>
+          </div>
+
+          <div className="nav-auth">
+            <a href="#" className="login">Login</a>
+            <a href="#" className="register">Daftar</a>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      </nav>
+
+      <header className="hero">
+        <div className="hero-content">
+          <p className="hero-label">JELAJAHI KOTA PEMPEK</p>
+          <h1>Temukan Pesona Wisata <span>Palembang</span></h1>
+          <p className="hero-description">
+            Jelajahi berbagai destinasi menarik, wisata sejarah,
+            budaya, dan kuliner khas Kota Palembang.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <a href="#destinasi" className="hero-button">
+            Jelajahi Sekarang →
+          </a>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <main>
+        <section className="search-section">
+          <div>
+            <h2>Mau ke mana hari ini?</h2>
+            <p>Temukan destinasi wisata favoritmu di Palembang.</p>
+          </div>
+
+          <div className="search-box">
+            <input
+              type="text"
+              placeholder="Cari tempat wisata..."
+            />
+            <button type="button">Cari Wisata</button>
+          </div>
+        </section>
+
+        <section className="destination-section" id="destinasi">
+          <div className="section-heading">
+            <div>
+              <p className="section-label">DESTINASI PILIHAN</p>
+              <h2>Jelajahi Wisata Palembang</h2>
+              <p>Tempat menarik yang wajib kamu kunjungi.</p>
+            </div>
+            <a href="#destinasi" className="see-all">Lihat Semua →</a>
+          </div>
+
+          <div className="destination-grid">
+            {destinations.map((destination, index) => (
+              <div className="destination-card" key={index}>
+                <div className="destination-image">
+                  <span>{destination.emoji}</span>
+                  <small>{destination.category}</small>
+                </div>
+
+                <div className="destination-info">
+                  <h3>{destination.name}</h3>
+                  <p className="location">
+                    📍 {destination.location}
+                  </p>
+                  <p>{destination.description}</p>
+                  <a href="#destinasi">Lihat Detail →</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="about-section" id="tentang">
+          <p className="section-label">TENTANG KAMI</p>
+          <h2>Kenali Lebih Dekat Kota Palembang</h2>
+          <p>
+            ExplorePalembang merupakan platform informasi wisata
+            yang membantu kamu menemukan berbagai destinasi menarik
+            di Kota Palembang.
+          </p>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <h3>ExplorePalembang.</h3>
+        <p>Temukan pengalaman wisata terbaik di Kota Palembang.</p>
+        <p>© 2026 ExplorePalembang. All rights reserved.</p>
+      </footer>
     </>
   )
 }
