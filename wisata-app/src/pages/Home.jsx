@@ -98,13 +98,16 @@ function Home() {
             budaya, dan kuliner khas Kota Palembang.
           </p>
 
+          
           <a href="#destinasi" className="hero-button">
             Jelajahi Sekarang →
           </a>
         </div>
+
+        <WeatherCard weather={weather} />
       </header>
 
-      <WeatherCard weather={weather} />
+
       <main>
         <SearchBar
         searchTerm={searchTerm}
@@ -116,9 +119,9 @@ function Home() {
         <section className="destination-section" id="destinasi">
           <div className="section-heading">
             <div>
-              <p className="section-label">DESTINASI PILIHAN</p>
-              <h2>Jelajahi Wisata Palembang</h2>
-              <p>Tempat menarik yang wajib kamu kunjungi.</p>
+              <p className="section-label">YOUR NEXT ADVENTURE</p>
+              <h2>Jelajahi Keindahan Kota Pempek</h2>
+              <p>Mulai perjalananmu mengenal pesona sejarah, budaya, dan alam khas Palembang</p>
             </div>
 
             <a href="/destinasi" className="see-all">
@@ -140,19 +143,10 @@ function Home() {
           </div>
         </section>
 
-        <section className="about-section" id="tentang">
-          <p className="section-label">TENTANG KAMI</p>
-          <h2>Kenali Lebih Dekat Kota Palembang</h2>
-          <p>
-            ExplorePalembang merupakan platform informasi wisata
-            yang membantu kamu menemukan berbagai destinasi menarik
-            di Kota Palembang.
-          </p>
-        </section>
       </main>
 
       <footer className="footer">
-        <h3>ExplorePalembang.</h3>
+        <h3 className="footer-brand">Explore<span>Palembang</span></h3>
         <p>Temukan pengalaman wisata terbaik di Kota Palembang.</p>
         <p>© 2026 ExplorePalembang. All rights reserved.</p>
       </footer>

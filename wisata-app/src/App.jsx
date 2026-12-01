@@ -4,6 +4,7 @@ import BackToTop from './components/BackToTop'
 import Home from './pages/Home'
 import Destinations from './pages/Destinations'
 import DetailDestination from './pages/DetailDestination'
+import About from './pages/About'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/destinasi" element={<Destinations />} />
         <Route path="/detail/:id" element={<DetailDestination />} />
+        <Route path="/tentang" element={<About />} />
       </Routes>
     </BrowserRouter>
   )
