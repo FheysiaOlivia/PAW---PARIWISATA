@@ -5,6 +5,7 @@ import DestinationCard from '../components/DestinationCard'
 import SearchBar from '../components/SearchBar'
 import { getWeather } from '../services/weatherService'
 import WeatherCard from '../components/WeatherCard'
+import { Link } from 'react-router-dom'
 
 
 const destinations = [
@@ -144,6 +145,62 @@ function Home() {
         </section>
 
       </main>
+
+            {/* MENGENAL PALEMBANG */}
+      
+{/* MENGENAL PALEMBANG */}
+<section className="about-preview">
+  <div className="about-preview-image">
+    <img
+      src="https://i.pinimg.com/1200x/d6/1a/c9/d61ac90b8bc7efeb5a22c8a913b9fde5.jpg"
+      alt="Panorama Kota Palembang"
+    />
+  </div>
+
+  <div className="about-preview-content">
+    <span>MENGENAL KOTA PEMPEK</span>
+
+    <h2>Mengenal Palembang Lebih Dekat</h2>
+
+    <p>
+      Palembang merupakan salah satu kota tertua di Indonesia
+      yang memiliki kekayaan sejarah, budaya, dan keindahan alam.
+      Terletak di tepi Sungai Musi, kota ini menawarkan berbagai
+      cerita dan pengalaman menarik yang menjadikannya salah satu
+      tujuan wisata di Sumatera Selatan.
+    </p>
+  </div>
+
+  <div className="palembang-highlights">
+    <div className="highlight-item">
+      <img src="https://i.pinimg.com/736x/d1/3e/e7/d13ee7683ad8e45d1ffde458524fcf83.jpg" alt="Sungai Musi" />
+      <h3>Sungai Musi</h3>
+      <p>
+        Sungai yang menjadi bagian penting dari kehidupan
+        dan perkembangan Kota Palembang.
+      </p>
+    </div>
+
+    <div className="highlight-item">
+      <img src="https://i.pinimg.com/736x/01/ff/22/01ff2225443a5808eb99081ec918a96b.jpg" alt="Sejarah Palembang" />
+      <h3>Jejak Sejarah</h3>
+      <p>
+        Menyimpan kisah kejayaan Kerajaan Sriwijaya
+        dan sejarah Kesultanan Palembang.
+      </p>
+    </div>
+
+    <div className="highlight-item">
+      <img src="https://i.pinimg.com/736x/7a/00/36/7a0036b3160ab59b1bda2c3910388098.jpg" alt="Budaya Palembang" />
+      <h3>Warisan Budaya</h3>
+      <p>
+        Memiliki kekayaan tradisi dan kerajinan khas,
+        salah satunya kain songket.
+      </p>
+    </div>
+  </div>
+</section>
+
 
       <footer className="footer">
         <h3 className="footer-brand">Explore<span>Palembang</span></h3>
