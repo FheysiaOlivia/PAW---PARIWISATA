@@ -10,6 +10,7 @@ export default function Register() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
   const { register } = useAuth();
@@ -18,6 +19,7 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
 
     if (password !== confirmPassword) {
       return setError('Konfirmasi password tidak cocok');
@@ -29,10 +31,12 @@ export default function Register() {
     setLoading(true);
     try {
       await register(name, email, password);
-      navigate('/');
+      setSuccess('Pendaftaran berhasil! Mengalihkan ke halaman login...');
+      setTimeout(() => {
+        navigate('/login', { state: { registeredEmail: email } });
+      }, 1500);
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };
@@ -48,12 +52,16 @@ export default function Register() {
           </div>
 
           {error && <div className="auth-alert error">{error}</div>}
+          {success && <div className="auth-alert success">{success}</div>}
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Nama Lengkap</label>
+              <label htmlFor="reg-name">Nama Lengkap</label>
               <input
+                id="reg-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -62,20 +70,26 @@ export default function Register() {
             </div>
 
             <div className="form-group">
-              <label>Email</label>
+              <label htmlFor="reg-email">Email</label>
               <input
+                id="reg-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="nama@email.com"
+                placeholder="nama@gmail.com"
               />
             </div>
 
             <div className="form-group">
-              <label>Password</label>
+              <label htmlFor="reg-password">Password</label>
               <input
+                id="reg-password"
+                name="password"
                 type="password"
+                autoComplete="new-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -84,9 +98,12 @@ export default function Register() {
             </div>
 
             <div className="form-group">
-              <label>Konfirmasi Password</label>
+              <label htmlFor="reg-confirm">Konfirmasi Password</label>
               <input
+                id="reg-confirm"
+                name="confirmPassword"
                 type="password"
+                autoComplete="new-password"
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
@@ -95,7 +112,7 @@ export default function Register() {
             </div>
 
             <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? 'Mendaftarkan...' : 'Daftar Sekarang'}
+              {loading ? 'Memproses...' : 'Daftar Sekarang'}
             </button>
           </form>
 
