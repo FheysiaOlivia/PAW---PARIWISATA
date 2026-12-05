@@ -1,11 +1,13 @@
 import { createContext, useState, useEffect, useContext } from 'react';
 
 const AuthContext = createContext();
+const API_URL = 'http://localhost:5000/api/auth';
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Cek sesi login dari localStorage saat halaman pertama kali dimuat
   useEffect(() => {
     const storedUser = localStorage.getItem('explore_palembang_user');
     if (storedUser) {
@@ -14,74 +16,52 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  // Register: Hanya simpan ke database akun, TIDAK langsung auto-login
+  // Register: Kirim data ke Backend MongoDB
   const register = async (name, email, password) => {
-    const usersDB = JSON.parse(localStorage.getItem('explore_palembang_users_db') || '[]');
-    
-    if (usersDB.some((u) => u.email === email)) {
-      throw new Error('Email sudah terdaftar, silakan gunakan email lain.');
-    }
-
-    const newUser = {
-      _id: Date.now().toString(),
-      name,
-      email,
-      password,
-      avatar: `https://ui-avatars.com/api/?background=16a34a&color=fff&name=${encodeURIComponent(name)}`,
-      bio: 'Travel enthusiast menjelajahi keindahan Palembang.',
-      role: email.includes('admin') ? 'admin' : 'user',
-      token: 'dummy-jwt-token-' + Date.now(),
-    };
-
-    usersDB.push(newUser);
-    localStorage.setItem('explore_palembang_users_db', JSON.stringify(usersDB));
-    return true;
-  };
-
-  // Login: Verifikasi akun & simpan sesi login
-  const login = async (email, password) => {
-    const usersDB = JSON.parse(localStorage.getItem('explore_palembang_users_db') || '[]');
-    const foundUser = usersDB.find((u) => u.email === email && u.password === password);
-
-    if (!foundUser) {
-      throw new Error('Email atau password salah (atau akun belum didaftarkan).');
-    }
-
-    const { password: _, ...userWithoutPassword } = foundUser;
-    setUser(userWithoutPassword);
-    localStorage.setItem('explore_palembang_user', JSON.stringify(userWithoutPassword));
-    return userWithoutPassword;
-  };
-
-  const updateProfile = async (profileData) => {
-    const usersDB = JSON.parse(localStorage.getItem('explore_palembang_users_db') || '[]');
-    const updatedDB = usersDB.map((u) => {
-      if (u._id === user._id) {
-        return {
-          ...u,
-          name: profileData.name || u.name,
-          bio: profileData.bio ?? u.bio,
-          avatar: profileData.avatar || u.avatar,
-          ...(profileData.password && { password: profileData.password }),
-        };
-      }
-      return u;
+    const res = await fetch(`${API_URL}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password }),
     });
-
-    localStorage.setItem('explore_palembang_users_db', JSON.stringify(updatedDB));
-
-    const updatedUser = {
-      ...user,
-      name: profileData.name || user.name,
-      bio: profileData.bio ?? user.bio,
-      avatar: profileData.avatar || user.avatar,
-    };
-
-    setUser(updatedUser);
-    localStorage.setItem('explore_palembang_user', JSON.stringify(updatedUser));
-    return updatedUser;
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Gagal mendaftar');
+    return data;
   };
 
+  // Login: Verifikasi ke Backend & simpan JWT token
+  const login = async (email, password) => {
+    const res = await fetch(`${API_URL}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Email atau password salah');
+
+    setUser(data);
+    localStorage.setItem('explore_palembang_user', JSON.stringify(data));
+    return data;
+  };
+
+  // Update Profile: Kirim perubahan ke Backend dengan menyertakan JWT Token
+  const updateProfile = async (profileData) => {
+    const res = await fetch(`${API_URL}/profile`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${user.token}`,
+      },
+      body: JSON.stringify(profileData),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Gagal memperbarui profil');
+
+    setUser(data);
+    localStorage.setItem('explore_palembang_user', JSON.stringify(data));
+    return data;
+  };
+
+  // Logout: Hapus sesi dari state & localStorage
   const logout = () => {
     setUser(null);
     localStorage.removeItem('explore_palembang_user');
