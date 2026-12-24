@@ -9,11 +9,24 @@ export const AuthProvider = ({ children }) => {
 
   // Cek sesi login dari localStorage saat halaman pertama kali dimuat
   useEffect(() => {
-    const storedUser = localStorage.getItem('explore_palembang_user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    try {
+      const storedUser = localStorage.getItem("explore_palembang_user");
+
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+
+        if (parsedUser && typeof parsedUser === "object" && parsedUser.token) {
+          setUser(parsedUser);
+        } else {
+          localStorage.removeItem("explore_palembang_user");
+        }
+      }
+    } catch (error) {
+      console.error("Gagal membaca sesi login:", error);
+      localStorage.removeItem("explore_palembang_user");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   // Register: Kirim data ke Backend MongoDB

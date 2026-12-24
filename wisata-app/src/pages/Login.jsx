@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import Navbar from '../components/Navbar';
-import './Auth.css';
+import { useState } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import Navbar from "../components/Navbar";
+import "./Auth.css";
 
 export default function Login() {
   const location = useLocation();
-  const [email, setEmail] = useState(location.state?.registeredEmail || '');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState(location.state?.registeredEmail || "");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
@@ -16,11 +16,13 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
     try {
       const userData = await login(email, password);
-      navigate(userData.role === 'admin' ? '/admin' : '/');
+      navigate(
+        location.state?.from || (userData.role === "admin" ? "/admin" : "/"),
+      );
     } catch (err) {
       setError(err.message);
     } finally {
@@ -76,7 +78,7 @@ export default function Login() {
             </div>
 
             <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? 'Memproses...' : 'Login'}
+              {loading ? "Memproses..." : "Login"}
             </button>
           </form>
 

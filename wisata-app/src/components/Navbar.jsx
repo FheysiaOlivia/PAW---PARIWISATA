@@ -1,8 +1,8 @@
-import { NavLink, Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { NavLink, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const { user } = useAuth()
+  const { user } = useAuth();
 
   return (
     <nav className="navbar">
@@ -12,26 +12,33 @@ function Navbar() {
         </Link>
 
         <div className="nav-links">
-          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/" end>
+            Home
+          </NavLink>
           <NavLink to="/destinasi">Destinasi</NavLink>
+          <NavLink to="/wishlist">Wishlist</NavLink>
           <NavLink to="/tentang">Tentang</NavLink>
         </div>
 
         <div className="nav-auth">
           {user ? (
             <Link to="/profile" className="register">
-              Halo, {user.name.split(' ')[0]}
+              Halo, {user.name.split(" ")[0]}
             </Link>
           ) : (
             <>
-              <Link to="/login" className="login">Login</Link>
-              <Link to="/register" className="register">Daftar</Link>
+              <Link to="/login" className="login">
+                Login
+              </Link>
+              <Link to="/register" className="register">
+                Daftar
+              </Link>
             </>
           )}
         </div>
       </div>
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
