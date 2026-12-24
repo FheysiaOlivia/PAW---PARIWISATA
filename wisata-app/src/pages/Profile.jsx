@@ -1,47 +1,98 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import Navbar from '../components/Navbar';
-import './Auth.css';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import Navbar from "../components/Navbar";
+import "./Auth.css";
 
 export default function Profile() {
-  const { user, updateProfile, logout } = useAuth();
+  const { user, updateProfile, uploadProfilePhoto, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [name, setName] = useState('');
-  const [bio, setBio] = useState('');
-  const [avatar, setAvatar] = useState('');
-  const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [name, setName] = useState("");
+  const [bio, setBio] = useState("");
+  const [password, setPassword] = useState("");
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!user) {
-      navigate('/login');
+      navigate("/login");
     } else {
-      setName(user.name || '');
-      setBio(user.bio || '');
-      setAvatar(user.avatar || '');
+      setName(user.name || "");
+      setBio(user.bio || "");
     }
   }, [user, navigate]);
 
+  // Membuat preview foto yang dipilih
+  useEffect(() => {
+    if (!selectedPhoto) {
+      setPreview("");
+      return;
+    }
+
+    const imageUrl = URL.createObjectURL(selectedPhoto);
+    setPreview(imageUrl);
+
+    return () => URL.revokeObjectURL(imageUrl);
+  }, [selectedPhoto]);
+
   if (!user) return null;
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/jpg",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Format foto harus JPG, JPEG, PNG, atau WEBP.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Ukuran foto maksimal 5 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setError("");
+    setMessage("");
+    setSelectedPhoto(file);
+  };
 
   const handleUpdate = async (e) => {
     e.preventDefault();
-    setMessage('');
-    setError('');
+
+    setMessage("");
+    setError("");
     setLoading(true);
+
     try {
+      // Update data profil terlebih dahulu
       await updateProfile({
         name,
         bio,
-        avatar,
         ...(password && { password }),
       });
-      setPassword('');
-      setMessage('Profil berhasil diperbarui!');
+
+      // Upload foto jika user memilih foto baru
+      if (selectedPhoto) {
+        await uploadProfilePhoto(selectedPhoto);
+        setSelectedPhoto(null);
+      }
+
+      setPassword("");
+      setMessage("Profil berhasil diperbarui!");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -51,35 +102,64 @@ export default function Profile() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
+
+  const avatarSource =
+    preview ||
+    user.avatar ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "User")}`;
 
   return (
     <>
       <Navbar />
+
       <div className="auth-page">
         <div className="auth-card profile-card">
-          <div className="profile-top">
-            <div className="profile-info">
-              <img
-                src={avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}`}
-                alt={user.name}
-                className="profile-avatar"
-              />
-              <div>
-                <h3 style={{ margin: 0 }}>{user.name}</h3>
-                <span className="badge-role">{user.role}</span>
-              </div>
-            </div>
-            <button onClick={handleLogout} className="btn-danger">
-              Logout
-            </button>
-          </div>
-
           {message && <div className="auth-alert success">{message}</div>}
           {error && <div className="auth-alert error">{error}</div>}
 
           <form onSubmit={handleUpdate}>
+            <div className="profile-edit-header">
+              <div className="profile-edit-avatar">
+                <img
+                  src={avatarSource}
+                  alt="Foto profil"
+                  className="profile-edit-avatar-image"
+                />
+                <label
+                  htmlFor="profile-photo"
+                  className="profile-camera-button"
+                  title="Ubah foto profil"
+                  aria-label="Ubah foto profil"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 4l1.2-2h3.6L15 4h3a3 3 0 013 3v9a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h3zm3 13a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0-2a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
+                  </svg>
+                </label>
+                <input
+                  id="profile-photo"
+                  type="file"
+                  accept="image/png,image/jpeg,image/jpg,image/webp"
+                  onChange={handlePhotoChange}
+                  hidden
+                />
+              </div>
+
+              <div className="profile-edit-details">
+                <h3>{user.name}</h3>
+                <span>{user.role || "User"}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="btn-danger profile-edit-logout"
+              >
+                Logout
+              </button>
+            </div>
+
             <div className="form-group">
               <label>Nama Lengkap</label>
               <input
@@ -93,16 +173,6 @@ export default function Profile() {
             <div className="form-group">
               <label>Email</label>
               <input type="email" disabled value={user.email} />
-            </div>
-
-            <div className="form-group">
-              <label>URL Foto Profil</label>
-              <input
-                type="url"
-                value={avatar}
-                onChange={(e) => setAvatar(e.target.value)}
-                placeholder="https://..."
-              />
             </div>
 
             <div className="form-group">
@@ -124,8 +194,12 @@ export default function Profile() {
               />
             </div>
 
-            <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? 'Menyimpan...' : 'Simpan Perubahan'}
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={loading}
+            >
+              {loading ? "Menyimpan..." : "Simpan Perubahan"}
             </button>
           </form>
         </div>

@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -33,6 +34,7 @@ export default function Reviews({ destination }) {
           auth: false,
         },
       );
+
       setReviews(result.data || []);
       setSummary(
         result.summary || {
@@ -46,7 +48,9 @@ export default function Reviews({ destination }) {
         const mine = await apiRequest(
           `/reviews/mine/${encodeURIComponent(destinationId)}`,
         );
+
         setMyReview(mine.data || null);
+
         if (mine.data) {
           setRating(mine.data.rating);
           setComment(mine.data.comment);
@@ -81,6 +85,7 @@ export default function Reviews({ destination }) {
     }
 
     setSubmitting(true);
+
     try {
       await apiRequest("/reviews", {
         method: "POST",
@@ -91,12 +96,17 @@ export default function Reviews({ destination }) {
           comment: comment.trim(),
         },
       });
+
       setMessage(
         myReview
           ? "Ulasan berhasil diperbarui."
           : "Terima kasih! Ulasan berhasil dikirim.",
       );
+
       await loadReviews();
+
+      // Mengosongkan kolom komentar setelah ulasan berhasil dikirim
+      setComment("");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -109,6 +119,7 @@ export default function Reviews({ destination }) {
     if (!confirmed) return;
 
     setError("");
+
     try {
       await apiRequest(`/reviews/${reviewId}`, { method: "DELETE" });
       setMessage("Ulasan berhasil dihapus.");
@@ -139,12 +150,14 @@ export default function Reviews({ destination }) {
           </span>
           <small>{summary.totalReviews} ulasan</small>
         </div>
+
         <div className="rating-breakdown">
           {[5, 4, 3, 2, 1].map((star) => {
             const count = summary.distribution?.[star] || 0;
             const percentage = summary.totalReviews
               ? (count / summary.totalReviews) * 100
               : 0;
+
             return (
               <div className="rating-row" key={star}>
                 <span>{star} ★</span>
@@ -199,6 +212,7 @@ export default function Reviews({ destination }) {
             maxLength="1000"
             required
           />
+
           <div className="review-form-bottom">
             <small>{comment.length}/1000 karakter</small>
             <button type="submit" disabled={submitting}>

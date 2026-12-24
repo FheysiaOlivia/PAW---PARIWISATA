@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema(
     },
     bio: {
       type: String,
-      default: "Travel enthusiast menjelajahi keindahan Palembang.",
+      default: "",
     },
     role: {
       type: String,
