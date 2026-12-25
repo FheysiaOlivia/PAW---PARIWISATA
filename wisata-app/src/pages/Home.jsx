@@ -6,6 +6,7 @@ import SearchBar from '../components/SearchBar'
 import { getWeather } from '../services/weatherService'
 import WeatherCard from '../components/WeatherCard'
 import { Link } from 'react-router-dom'
+import CulinaryCarousel from '../components/CulinaryCarousel'
 
 
 const destinations = [
@@ -201,6 +202,7 @@ function Home() {
   </div>
 </section>
 
+<CulinaryCarousel />
 
       <footer className="footer">
         <h3 className="footer-brand">Explore<span>Palembang</span></h3>

@@ -1593,3 +1593,32 @@ a {
     gap: 10px;
   }
 }
+
+.detail-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-location svg {
+  color: #174d3b;
+  flex-shrink: 0;
+}
+
+.wishlist-header {
+  margin-bottom: 32px;
+}
+
+.wishlist-header .section-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.wishlist-header h1 {
+  margin-bottom: 14px;
+}
+
+.wishlist-header p {
+  margin-top: 0;
+  line-height: 1.6;
+}

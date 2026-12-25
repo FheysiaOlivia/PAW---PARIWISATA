@@ -219,3 +219,21 @@
       gap: 10px;
     }
   }
+
+  .wishlist-heading {
+  margin-bottom: 40px;
+}
+
+.wishlist-heading .section-label {
+  margin-bottom: 14px;
+}
+
+.wishlist-heading h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.wishlist-heading p:last-child {
+  margin-top: 0;
+  line-height:3;
+}

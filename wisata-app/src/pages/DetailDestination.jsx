@@ -5,6 +5,7 @@ import { apiRequest } from "../services/api";
 import Reviews from "../components/Reviews";
 import "../App.css";
 import Navbar from "../components/Navbar";
+import { Sun, Clock, Ticket, MapPin } from "lucide-react";
 
 const destinations = [
   {
@@ -85,6 +86,7 @@ function DetailDestination() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { user } = useAuth();
+
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
   const [wishlistMessage, setWishlistMessage] = useState("");
@@ -131,7 +133,10 @@ function DetailDestination() {
 
     try {
       if (isWishlisted) {
-        await apiRequest(`/wishlist/${destination.id}`, { method: "DELETE" });
+        await apiRequest(`/wishlist/${destination.id}`, {
+          method: "DELETE",
+        });
+
         setIsWishlisted(false);
         setWishlistMessage("Destinasi dihapus dari wishlist.");
       } else {
@@ -148,6 +153,7 @@ function DetailDestination() {
             },
           },
         });
+
         setIsWishlisted(true);
         setWishlistMessage("Destinasi berhasil disimpan ke wishlist.");
       }
@@ -193,20 +199,28 @@ function DetailDestination() {
 
             <h1>{destination.name}</h1>
 
-            <p className="detail-location">📍 {destination.location}</p>
+            <p className="detail-location">
+              <MapPin size={18} />
+              Sungai Musi, Palembang
+            </p>
 
             <div className="detail-divider"></div>
 
             {/* DESKRIPSI */}
             <h3 className="detail-subtitle">Tentang Destinasi</h3>
 
-            <p className="detail-description">{destination.description}</p>
+            <p className="detail-description">
+              {destination.description}
+            </p>
 
             {/* INFORMASI KUNJUNGAN */}
             <h3 className="detail-subtitle">Informasi Kunjungan</h3>
 
             <div className="info-item">
-              <span>🌤️</span>
+              <span className="info-icon">
+                <Sun />
+              </span>
+
               <div>
                 <small>Waktu Terbaik Berkunjung</small>
                 <p>{destination.bestTime}</p>
@@ -215,7 +229,9 @@ function DetailDestination() {
 
             <div className="detail-extra-info">
               <div className="info-item">
-                <span>🕒</span>
+                <span className="info-icon">
+                  <Clock />
+                </span>
 
                 <div>
                   <small>Jam Operasional</small>
@@ -224,7 +240,9 @@ function DetailDestination() {
               </div>
 
               <div className="info-item">
-                <span>🎟️</span>
+                <span className="info-icon">
+                  <Ticket />
+                </span>
 
                 <div>
                   <small>Harga Tiket Masuk</small>
@@ -235,6 +253,7 @@ function DetailDestination() {
 
             {/* FASILITAS WISATA */}
             <h3 className="detail-subtitle">Fasilitas Wisata</h3>
+
             <div className="facility-list">
               {destination.facilities.map((facility, index) => (
                 <span key={index} className="facility-item">
@@ -254,7 +273,9 @@ function DetailDestination() {
                 Lihat Lokasi di Maps →
               </a>
 
-              <button onClick={() => navigate(-1)}>← Kembali</button>
+              <button onClick={() => navigate(-1)}>
+                ← Kembali
+              </button>
 
               <button
                 type="button"
@@ -277,6 +298,7 @@ function DetailDestination() {
         )}
       </main>
 
+      {/* REVIEW DESTINASI */}
       <Reviews destination={destination} />
     </>
   );

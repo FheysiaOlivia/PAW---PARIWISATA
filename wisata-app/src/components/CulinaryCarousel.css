@@ -1,0 +1,208 @@
+.culinary-section {
+  padding: 75px 7%;
+  background: #ffffff;
+}
+
+.culinary-container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.culinary-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.culinary-label {
+  color: #d99043;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.culinary-heading h2 {
+  margin: 14px 0;
+  color: #174d3b;
+  font-size: 32px;
+  line-height: 1.3;
+}
+
+.culinary-description {
+  color: #64746b;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.culinary-slider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+.culinary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  flex: 1;
+  min-width: 0;
+}
+
+.culinary-grid.two-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.culinary-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+
+.culinary-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(23, 77, 59, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.culinary-card:hover {
+  transform: translateY(-5px);
+}
+
+.culinary-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.culinary-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.culinary-card:hover img {
+  transform: scale(1.05);
+}
+
+.culinary-card-content {
+  padding: 20px;
+}
+
+.culinary-card-content h3 {
+  font-size: 22px;
+  color: #174d3b;
+  margin-bottom: 8px;
+}
+
+.culinary-card-content p {
+  font-size: 14px;
+  color: #64746b;
+  line-height: 1.6;
+}
+
+.culinary-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #174d3b;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.culinary-arrow:hover {
+  background: #d99043;
+}
+
+.culinary-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.culinary-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #c6d0c9;
+  cursor: pointer;
+}
+
+.culinary-dot.active {
+  background: #174d3b;
+  width: 25px;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .culinary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .culinary-card:nth-child(3) {
+    display: none;
+  }
+
+  .culinary-image {
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .culinary-section {
+    padding: 45px 4%;
+  }
+
+  .culinary-heading h2 {
+    font-size: 27px;
+  }
+
+  .culinary-description {
+    font-size: 14px;
+  }
+
+  .culinary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .culinary-card:nth-child(2),
+  .culinary-card:nth-child(3) {
+    display: none;
+  }
+
+  .culinary-slider {
+    gap: 8px;
+  }
+
+  .culinary-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .culinary-image {
+    height: 190px;
+  }
+
+  .culinary-card-content {
+    padding: 15px;
+  }
+}
