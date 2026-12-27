@@ -6,6 +6,7 @@ import "./Auth.css";
 
 export default function Login() {
   const location = useLocation();
+  const [role, setRole] = useState("pengunjung"); // 'pengunjung' | 'admin'
   const [email, setEmail] = useState(location.state?.registeredEmail || "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -20,8 +21,16 @@ export default function Login() {
     setLoading(true);
     try {
       const userData = await login(email, password);
+
+      // Validasi kesesuaian tab yang dipilih dengan role akun dari backend
+      if (role === "admin" && userData.role !== "admin") {
+        setError("Akun ini bukan akun Admin.");
+        setLoading(false);
+        return;
+      }
+
       navigate(
-        location.state?.from || (userData.role === "admin" ? "/admin" : "/"),
+        location.state?.from || (userData.role === "admin" ? "/admin" : "/")
       );
     } catch (err) {
       setError(err.message);
@@ -35,12 +44,40 @@ export default function Login() {
       <Navbar />
       <div className="auth-page">
         <div className="auth-card">
-          <div className="auth-header">
-            <h2>Masuk ke Akun</h2>
-            <p>Jelajahi destinasi terbaik di ExplorePalembang.</p>
+          {/* Tab Pilihan Role */}
+          <div className="role-tabs">
+            <button
+              type="button"
+              className={`role-tab ${role === "pengunjung" ? "active" : ""}`}
+              onClick={() => {
+                setRole("pengunjung");
+                setError("");
+              }}
+            >
+              Pengunjung
+            </button>
+            <button
+              type="button"
+              className={`role-tab ${role === "admin" ? "active" : ""}`}
+              onClick={() => {
+                setRole("admin");
+                setError("");
+              }}
+            >
+              Admin
+            </button>
           </div>
 
-          {location.state?.registeredEmail && !error && (
+          <div className="auth-header">
+            <h2>{role === "pengunjung" ? "Masuk ke Akun" : "Login Admin"}</h2>
+            <p>
+              {role === "pengunjung"
+                ? "Jelajahi destinasi terbaik di ExplorePalembang."
+                : "Panel pengelola sistem ExplorePalembang."}
+            </p>
+          </div>
+
+          {location.state?.registeredEmail && !error && role === "pengunjung" && (
             <div className="auth-alert success">
               Akun berhasil dibuat! Silakan masukkan password Anda untuk masuk.
             </div>
@@ -59,7 +96,11 @@ export default function Login() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="nama@gmail.com"
+                placeholder={
+                  role === "pengunjung"
+                    ? "nama@gmail.com"
+                    : "admin@explorepalembang.com"
+                }
               />
             </div>
 
@@ -78,13 +119,19 @@ export default function Login() {
             </div>
 
             <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? "Memproses..." : "Login"}
+              {loading
+                ? "Memproses..."
+                : role === "pengunjung"
+                ? "Login"
+                : "Masuk sebagai Admin"}
             </button>
           </form>
 
-          <div className="auth-footer">
-            Belum punya akun? <Link to="/register">Daftar di sini</Link>
-          </div>
+          {role === "pengunjung" && (
+            <div className="auth-footer">
+              Belum punya akun? <Link to="/register">Daftar di sini</Link>
+            </div>
+          )}
         </div>
       </div>
     </>

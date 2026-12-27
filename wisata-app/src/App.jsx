@@ -11,6 +11,7 @@ import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Wishlist from "./pages/Wishlist";
 import Chatbot from "./components/Chatbot";
+import AdminDashboard from "./pages/AdminDashboard"; // <-- Sesuaikan path jika ada di dalam subfolder lain
 
 function App() {
   return (
@@ -28,6 +29,9 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          
+          {/* Route Halaman Admin */}
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
         <Chatbot />
       </BrowserRouter>
