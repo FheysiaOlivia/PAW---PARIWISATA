@@ -167,7 +167,6 @@ function DetailDestination() {
   if (!destination) {
     return (
       <>
-        <Navbar />
         <h2>Destinasi tidak ditemukan.</h2>
         <button onClick={() => navigate("/destinasi")}>
           Kembali ke Destinasi

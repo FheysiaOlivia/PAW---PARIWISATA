@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import '../App.css'
-import Navbar from '../components/Navbar'
 import DestinationCard from '../components/DestinationCard'
 import SearchBar from '../components/SearchBar'
 import { getWeather } from '../services/weatherService'
@@ -89,7 +88,6 @@ function Home() {
 
   return (
     <>
-      <Navbar />
 
       <header className="hero">
         <div className="hero-content">
@@ -203,12 +201,6 @@ function Home() {
 </section>
 
 <CulinaryCarousel />
-
-      <footer className="footer">
-        <h3 className="footer-brand">Explore<span>Palembang</span></h3>
-        <p>Temukan pengalaman wisata terbaik di Kota Palembang.</p>
-        <p>© 2026 ExplorePalembang. All rights reserved.</p>
-      </footer>
     </>
   )
 }

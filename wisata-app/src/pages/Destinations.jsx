@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import SearchBar from '../components/SearchBar'
 import '../App.css'
-import Navbar from '../components/Navbar'
 import DestinationCard from '../components/DestinationCard'
 
 const destinations = [
@@ -71,7 +70,7 @@ function Destinations() {
 
   return (
     <>
-      <Navbar />
+
       
       <SearchBar
       searchTerm={searchTerm}
@@ -103,11 +102,7 @@ function Destinations() {
 </div>
       </main>
 
-      <footer className="footer">
-        <h3>ExplorePalembang.</h3>
-        <p>Temukan pengalaman wisata terbaik di Kota Palembang.</p>
-        <p>© 2026 ExplorePalembang. All rights reserved.</p>
-      </footer>
+
     </>
   )
 }

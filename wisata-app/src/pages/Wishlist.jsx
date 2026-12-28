@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar";
+
 import WishlistContent from "../components/WishlistContent";
 import "../App.css";
 import "./Wishlist.css";
@@ -6,7 +6,6 @@ import "./Wishlist.css";
 export default function Wishlist() {
   return (
     <>
-      <Navbar />
       <main className="wishlist-page">
         <section className="wishlist-heading">
           <p className="section-label">SIMPAN DESTINASI FAVORIT</p>

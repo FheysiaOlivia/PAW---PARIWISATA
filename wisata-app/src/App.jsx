@@ -12,6 +12,7 @@ import Profile from "./pages/Profile";
 import Wishlist from "./pages/Wishlist";
 import Chatbot from "./components/Chatbot";
 import AdminDashboard from "./pages/AdminDashboard"; // <-- Sesuaikan path jika ada di dalam subfolder lain
+import MainLayout from "./layouts/MainLayout";
 
 function App() {
   return (
@@ -20,19 +21,26 @@ function App() {
         <ScrollToTop />
         <BackToTop />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/destinasi" element={<Destinations />} />
-          <Route path="/detail/:id" element={<DetailDestination />} />
-          <Route path="/tentang" element={<About />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          
-          {/* Route Halaman Admin */}
-          <Route path="/admin" element={<AdminDashboard />} />
-        </Routes>
+        
+<Routes>
+  {/* Halaman Pengguna */}
+  <Route element={<MainLayout />}>
+    <Route path="/" element={<Home />} />
+    <Route path="/destinasi" element={<Destinations />} />
+    <Route path="/detail/:id" element={<DetailDestination />} />
+    <Route path="/tentang" element={<About />} />
+    <Route path="/wishlist" element={<Wishlist />} />
+  </Route>
+
+  {/* Halaman Lain */}
+  <Route path="/login" element={<Login />} />
+  <Route path="/register" element={<Register />} />
+  <Route path="/profile" element={<Profile />} />
+
+  {/* Halaman Admin */}
+  <Route path="/admin" element={<AdminDashboard />} />
+</Routes>
+
         <Chatbot />
       </BrowserRouter>
     </AuthProvider>

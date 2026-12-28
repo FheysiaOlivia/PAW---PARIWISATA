@@ -1,10 +1,8 @@
 import '../App.css'
-import Navbar from '../components/Navbar'
 
 function About() {
   return (
     <>
-      <Navbar />
 
       <main className="about-page">
         {/* Hero */}
